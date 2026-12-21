@@ -35,7 +35,35 @@ or without an internet connection.
 The language server [gopls](https://pkg.go.dev/golang.org/x/tools/gopls)
 provides documentation when editing Go source files in IDEs.
 
-The rest of this page documents how to write Go doc comments.
+Doc comments work best as complete English sentences,
+which allow a wide variety of automated presentations.
+The first sentence should be a one-sentence summary that,
+in most cases, starts with the name being declared.
+For example:
+
+	package regexp
+
+	// Compile parses a regular expression and returns, if successful,
+	// a [Regexp] object that can be used to match against text.
+	func Compile(expr string) (*Regexp, error) {
+		...
+	}
+
+Naming the subject explicitly often makes the wording clearer,
+and it makes the text easier to search, whether on a web page
+or a command line.
+For example:
+
+	$ go doc -all regexp | grep 'leftmost match'
+	    Find returns the text of the leftmost match for re in b. The return value is
+	    FindIndex returns the location of the leftmost match for re in b. The match
+	    FindReaderIndex returns the location of the leftmost match for re in r.
+	    FindString returns the text of the leftmost match for re in s.
+	    FindStringIndex returns the location of the leftmost match for re in s.
+	$
+
+The rest of this page documents how to write Go doc comments
+for each kind of declaration and the syntax they can use.
 
 ## Packages {#package}
 
@@ -60,8 +88,7 @@ For example:
 
 The square brackets in `[path/filepath]` create a [documentation link](#links).
 
-As can be seen in this example, Go doc comments use complete sentences.
-For a package comment, that means the [first sentence](/pkg/go/doc/#Package.Synopsis)
+The [first sentence](/pkg/go/doc/#Package.Synopsis) of a package comment
 begins with “Package <name>”.
 
 For multi-file packages, the package comment should only be in one source file.
@@ -221,19 +248,8 @@ In contrast, this type's doc comment leaves the explanations to per-field commen
 	}
 `}}
 
-As with packages (above) and funcs (below), doc comments for types
-start with complete sentences naming the declared symbol.
-An explicit subject often makes the wording clearer,
-and it makes the text easier to search, whether on a web page
-or a command line.
-For example:
-
-	$ go doc -all regexp | grep pairs
-	pairs within the input string: result[2*n:2*n+2] identifies the indexes
-	    FindReaderSubmatchIndex returns a slice holding the index pairs identifying
-	    FindStringSubmatchIndex returns a slice holding the index pairs identifying
-	    FindSubmatchIndex returns a slice holding the index pairs identifying the
-	$
+As these examples show, the first sentence of a type's doc comment
+can begin with an article before the type's name.
 
 ## Funcs {#func}
 
